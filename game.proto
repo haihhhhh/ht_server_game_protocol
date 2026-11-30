@@ -7,8 +7,6 @@ message Messages { Basic basic = 1; }
 message Basic {
   LoginReq login_req = 1;
   LoginRep login_rep = 2;
-  ListRolesReq list_roles_req = 3;
-  ListRolesRep list_roles_rep = 4;
   CreateRoleReq create_role_req = 5;
   RoleInfo role_info = 6;
   EnterReq enter_req = 7;
@@ -29,9 +27,10 @@ message Basic {
   CreateRoleRep create_role_rep = 22;
 }
 
+// 选服页返回所有配置的区服，以及当前账号在各区已有的角色。
 message ListZonesReq {}
 message ListZonesRep { repeated ZoneInfo zones = 1; }
-message ZoneInfo { string id = 1; string name = 2; bool open = 3; }
+message ZoneInfo { string id = 1; string name = 2; bool open = 3; repeated RoleInfo roles = 4; }
 
 message LoginReq {
   // 平台凭据或授权码。内网用户名登录时留空。
@@ -42,7 +41,7 @@ message LoginReq {
   uint32 channel_id = 3;
 }
 message LoginRep { int64 account_id = 1; }
-message ListRolesReq { string zone = 1; }
+// account 在内部 RPC 中返回角色摘要；客户端从 ListZonesRep 读取各区角色。
 message ListRolesRep { repeated RoleInfo roles = 1; }
 message CreateRoleReq { string zone = 1; string name = 2; }
 message CreateRoleRep { RoleInfo role = 1; }
@@ -72,7 +71,6 @@ service Account {
  rpc ListZones(ListZonesReq) returns (ListZonesRep);
 }
 service Roles {
-  rpc List(ListRolesReq) returns (ListRolesRep);
   rpc Create(CreateRoleReq) returns (CreateRoleRep);
 }
 service Player {

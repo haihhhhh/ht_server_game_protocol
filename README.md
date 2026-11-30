@@ -6,6 +6,8 @@
 
 账号 ID 和角色 ID 使用有符号的 64 位整数。此改动与旧字符串字段的二进制格式不兼容，客户端和服务端需要从同一版协议重新生成。JavaScript 客户端应使用生成器支持的 Long、BigInt 或十进制字符串表示，避免转为 Number 时丢失精度。
 
+选服页使用 `Account.ListZones`，从返回的 `ZoneInfo.roles` 读取该区角色。原来调用单区接口 `Roles.List` 的客户端应改用这一入口。
+
 登录请求 `Account.Login` 的 `channel_id` 为必填的正整数。同一请求仍使用 `credential` 提交渠道凭据或授权码，可按渠道约定填写 `username`。内网手输登录使用同一份协议，仅带渠道 ID 和用户名。升级时重新生成客户端代码并显式传入渠道编号；缺少该字段的旧客户端会被拒绝。
 
 产物不入库。生成器用法见兄弟仓库 ht_server_game_template/scripts，客户端可对 game.proto 运行自身语言的 protoc 插件，并消费生成的 catalog.json。
