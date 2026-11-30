@@ -33,7 +33,14 @@ message ListZonesReq {}
 message ListZonesRep { repeated ZoneInfo zones = 1; }
 message ZoneInfo { string id = 1; string name = 2; bool open = 3; }
 
-message LoginReq { string credential = 1; }
+message LoginReq {
+  // 平台凭据或授权码。内网用户名登录时留空。
+  string credential = 1;
+  // 内网手输的用户名，或由平台凭据证明的用户标识。
+  string username = 2;
+  // 所属登录渠道的数字 ID。每次登录必填，零无效。
+  uint32 channel_id = 3;
+}
 message LoginRep { int64 account_id = 1; }
 message ListRolesReq { string zone = 1; }
 message ListRolesRep { repeated RoleInfo roles = 1; }
