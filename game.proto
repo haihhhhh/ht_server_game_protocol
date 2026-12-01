@@ -25,6 +25,7 @@ message Basic {
   SetPreferencesRep set_preferences_rep = 20;
   UseExpItemRep use_exp_item_rep = 21;
   CreateRoleRep create_role_rep = 22;
+  LevelUpNotice level_up_notice = 23;
 }
 
 // 选服页返回所有配置的区服，以及当前账号在各区已有的角色。
@@ -59,6 +60,8 @@ message InventoryItem { int32 item_id = 1; int64 count = 2; }
 message UseExpItemReq { int32 item_id = 1; int64 count = 2; }
 // 返回修改后的当前值；剩余数量为零时客户端移除该道具，不是再次扣减的差值。
 message UseExpItemRep { int32 item_id = 1; int64 remaining_count = 2; int64 experience = 3; int64 level = 4; }
+// 本次操作导致升级时，沿原连接在业务响应之后推送。
+message LevelUpNotice { int64 level = 1; }
 message LeaveReq {}
 message LeaveRep { bool save_confirmed = 1; }
 
