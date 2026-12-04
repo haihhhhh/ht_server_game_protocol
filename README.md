@@ -1,5 +1,7 @@
 # HT 游戏协议
 
+**简体中文** · [English](README.en.md)
+
 [HT 游戏服务端模板](https://github.com/haihhhhh/ht_server_game_template)的客户端协议源。客户端和服务端从同一提交的 [game.proto](game.proto) 生成代码，共用消息编号。服务端用 Go，客户端可以选择自己的语言。
 
 ## 从一次请求读起
