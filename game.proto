@@ -42,8 +42,6 @@ message LoginReq {
   uint32 channel_id = 3;
 }
 message LoginRep { int64 account_id = 1; }
-// account 在内部 RPC 中返回角色摘要；客户端从 ListZonesRep 读取各区角色。
-message ListRolesRep { repeated RoleInfo roles = 1; }
 message CreateRoleReq { string zone = 1; string name = 2; }
 message CreateRoleRep { RoleInfo role = 1; }
 message RoleInfo { int64 id = 1; string zone = 2; string name = 3; string status = 4; }
